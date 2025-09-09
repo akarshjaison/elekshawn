@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - ElekShawn</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="login-container">
+        <img src="images/ElekShawn-logo.png" alt="ElekShawn Logo" class="logo">
+        <h1>ElekShawn Login</h1>
+
+        <!-- Username & Password -->
+        <input type="text" id="username" placeholder="Enter Username"><br>
+        <input type="password" id="password" placeholder="Enter Password"><br>
+
+        <!-- Role Dropdown -->
+        <select id="role">
+            <option value="voter">Voter</option>
+            <option value="admin">Admin</option>
+        </select><br>
+
+        <!-- Login Button -->
+        <button onclick="login()">Login</button>
+
+        <!-- Error Message -->
+        <p id="errorMessage"></p>
+    </div>
+
+    <script>
+        function login() {
+            const username = document.getElementById("username").value.trim();
+            const password = document.getElementById("password").value.trim();
+            const role = document.getElementById("role").value;
+            const errorMessage = document.getElementById("errorMessage");
+
+            if (!username || !password) {
+                errorMessage.textContent = "Please enter username and password!";
+                errorMessage.style.color = "red";
+                return;
+            }
+
+            if (role === "admin") {
+                if (username === "admin" && password === "admin") {
+                    localStorage.setItem("loggedInUser", "admin");
+                    window.location.href = "admin.html";
+                } else {
+                    errorMessage.textContent = "Invalid admin credentials!";
+                }
+            } else if (role === "voter") {
+                localStorage.setItem("loggedInUser", username);
+                window.location.href = "voter.html";
+            }
+        }
+    </script>
+</body>
+</html>

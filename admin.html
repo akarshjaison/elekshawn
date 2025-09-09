@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <img src="images/ElekShawn-logo.png" alt="ElekShawn Logo" class="logo">
+    <h1>Admin Dashboard</h1>
+
+    <div class="add-candidate">
+        <h2>Add Candidate</h2>
+        <input type="text" id="candidateName" placeholder="Candidate Name">
+        <input type="text" id="candidateDept" placeholder="Department">
+        <input type="text" id="candidateImage" placeholder="Image Filename (in images/)">
+        <button onclick="addCandidate()">Add Candidate</button>
+    </div>
+
+    <h2>Candidate List (Live Votes)</h2>
+    <ul id="candidateList"></ul>
+
+    <button id="closeElectionBtn" onclick="closeElection()">Close Election</button>
+
+    <div id="resultsSection" style="display:none;">
+        <h2>Final Results</h2>
+        <ul id="resultsList"></ul>
+    </div>
+    <button id="downloadReportBtn" onclick="downloadElectionReport()">Download Election Report</button>
+    <button id="resetElectionBtn" onclick="resetElection()">Reset Election</button>
+    <button id ="fullResetElectionBtn" onclick="fullResetElection()">Reset Full Election</button>
+    <br>
+    <button onclick="logout()">Logout</button>
+
+    <script src="admin.js"></script>
+</body>
+</html>

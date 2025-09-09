@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Voter Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <img src="images/ElekShawn-logo.png" alt="ElekShawn Logo" class="logo">
+    <p id="userRole" style="text-align:center; font-weight:bold; color:#555;"></p>
+
+    <h1>Voter Dashboard</h1>
+
+    <!-- Voting Section -->
+    <div id="votingSection">
+        <h2>Vote for a Candidate</h2>
+        <ul id="votingList"></ul>
+    </div>
+
+    <!-- Election Status / Results -->
+    <p id="statusMessage"></p>
+
+    <!-- Candidate List (Final or Live) -->
+    <h2>Candidate List</h2>
+    <ul id="candidateList"></ul>
+
+    <button id="downloadReportBtn" onclick="downloadElectionReport()" disabled>Download Election Report</button>
+
+    <br>
+    <button onclick="logout()">Logout</button>
+
+    <script src="voter.js"></script>
+</body>
+</html>
